@@ -5,6 +5,9 @@ This repository is for archiving everything about Light L16 Camera before it is 
   
 Now we have found the final version of LightOS(1.3.5.1), my aim has shifted to reverse engineering the Camera and Gallery apps to try and access individual Sensors, the RAW images contained in the .LRI Files or the Light ASIC (Application-specific integrated circuit).  
 This would allow us to still use the Hardware and break free of LightOS.
+## Findings
+[Two of the sixteen modules are monochrome](Hardware/monochrome-modules.md) — A2 (28 mm) and C6 (150 mm) carry an AR1335 with no colour filter array at all. The evidence is in the `.lri` metadata, in the pixels themselves, in `/vendor/lib/liblightcalibration.so` on the device, and in `libcp.so` inside the gallery app already archived here.
+
 ## Other Resources
 [Lri-rs](https://github.com/gennyble/lri-rs)
 Genny has developed a Rust tool to extract images from .LRI Files ([Example](https://user-images.githubusercontent.com/147816742/283986081-35164a3c-b0e4-4a3d-a0b0-6c0783c99017.png))  
